@@ -458,8 +458,8 @@ function copyAccount(){
   }
 }
 
-/* RSVP GOOGLE SHEETS */
-const URL_WEB_APP = "https://script.google.com/macros/s/AKfycbwbm6J3tmW0krrZ5xWZ2j1PAbZf8LUeQMQB5dwPVSiifu27Zp2ZK5JFdUkgK-IOUa291w/exec";
+/* RSVP GOOGLE SHEETS - URL WEB APP TERBARU */
+const URL_WEB_APP = "https://script.google.com/macros/s/AKfycbxoO_7IWzwU-eljsQBGArdSW-R0ka7P5h9EhwJY8DU4UyhNsHgaDYT5pmm1p22yvgkW/exec";
 
 let guests = [];
 
@@ -565,33 +565,32 @@ document.getElementById("rsvpForm").addEventListener("submit",async function(e){
   try{
 
     const formData = new URLSearchParams();
-
     formData.append("name",data.name);
     formData.append("attendance",data.attendance);
     formData.append("message",data.message);
 
-    await fetch(URL_WEB_APP,{
+    const response = await fetch(URL_WEB_APP,{
       method:"POST",
-      mode:"no-cors",
       body:formData
     });
 
+    const result = await response.json();
+
+    if(!result.success){
+      throw new Error(result.message || "Data gagal disimpan.");
+    }
+
     this.reset();
 
-    alert("Konfirmasi telah dikirim. Daftar dan statistik akan diperbarui setelah data terbaca dari Google Sheets.");
+    alert("Konfirmasi berhasil disimpan.");
 
-    try{
-      await loadGuests();
-    }catch(readError){
-      console.error(readError);
-      alert("Pengiriman sudah dilakukan. Namun data belum dapat dimuat kembali. Silakan muat ulang halaman beberapa saat lagi.");
-    }
+    await loadGuests();
 
   }catch(error){
 
     console.error(error);
 
-    alert("Koneksi RSVP gagal. Periksa koneksi internet dan URL Google Apps Script.");
+    alert("Pengiriman belum dapat dipastikan berhasil. Silakan periksa koneksi dan tab RSPV Google Sheets sebelum mencoba kembali agar tidak terjadi data ganda.");
 
   }finally{
 
