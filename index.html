@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8e8ed">
+<title>Januari &amp; Oniwati | Wedding Invitation</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pernikahan Januari &amp; Oniwati">
+<meta property="og:description" content="Dengan penuh sukacita, kami mengundang Anda untuk hadir dalam hari bahagia kami.">
+
+<style>
+:root{
+  --pink:#f5dfe6;--pink2:#e8bdcb;--darkpink:#bd8297;
+  --brown:#76545e;--cream:#fffaf8;--gold:#c6a36b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,serif;color:var(--brown);background:var(--cream);overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+section{position:relative;width:100%}
+
+/* SAMPUL VIDEO 1 */
+#opening{
+  min-height:100svh;height:100svh;background:#f4e9e5;
+  display:flex;align-items:center;justify-content:center;overflow:hidden
+}
+.opening-stage{
+  position:relative;height:100%;width:min(100vw,56.25svh);
+  aspect-ratio:9/16;overflow:hidden;background:#f4e9e5
+}
+.opening-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+#guestName{
+  position:absolute;left:10%;width:80%;top:63.4%;transform:translateY(-50%);
+  text-align:center;color:#76545e;font-size:clamp(12px,3.3vw,17px);
+  line-height:1.25;font-style:italic;font-weight:bold;overflow-wrap:anywhere;
+  pointer-events:none;text-shadow:0 1px 2px #fff8
+}
+#envelopeClick{
+  position:absolute;left:39%;top:68%;width:22%;height:8.5%;
+  border:0;background:transparent;padding:0;cursor:pointer
+}
+
+/* VIDEO BERURUTAN 2-10 */
+.video-section{width:100%;background:#f4e9e5;display:flex;justify-content:center;overflow:hidden}
+.video-stage{
+  position:relative;width:min(100vw,56.25svh);aspect-ratio:9/16;
+  overflow:hidden;background:#f4e9e5
+}
+.design-video{display:block;width:100%;height:100%;object-fit:fill}
+
+/* LAPISAN INFORMASI DI DALAM VIDEO 5 */
+.overlay{
+  position:absolute;z-index:5;left:7%;width:86%;text-align:center;
+  color:var(--brown);pointer-events:auto
+}
+/* Atur posisi berdasarkan area kosong desain video 5 */
+#countdownOverlay{top:72%;transform:translateY(-50%)}
+.invitation-line{
+  font-size:clamp(9px,2.6vw,13px);line-height:1.35;margin:0 auto 7px;
+  max-width:100%;text-shadow:0 1px 3px #fff9
+}
+.countdown{
+  display:flex;justify-content:center;gap:clamp(4px,1.5vw,9px);
+  width:100%;margin:auto
+}
+.time-box{
+  min-width:0;flex:1;max-width:64px;padding:6px 3px;
+  border-radius:7px;background:rgba(255,250,248,.88);
+  border:1px solid rgba(189,130,151,.55);box-shadow:0 2px 7px #5c34421a
+}
+.time-box strong{display:block;font-family:Arial,sans-serif;font-size:clamp(13px,4vw,20px);line-height:1.15;color:#9f6479}
+.time-box span{display:block;font-family:Arial,sans-serif;font-size:clamp(6px,1.7vw,9px);letter-spacing:.5px;margin-top:3px}
+
+/* LOKASI DALAM VIDEO 6 - KARTU RINGKAS */
+#locationOverlay{top:50%;transform:translateY(-50%)}
+.location-card{
+  width:100%;padding:10px 9px;margin:5px auto;
+  background:rgba(255,250,248,.91);border:1px solid #dcbac6;border-radius:9px;
+  box-shadow:0 3px 10px #55333d20
+}
+.location-card .small-title{font-size:clamp(7px,2vw,10px);letter-spacing:1.5px;color:#a46e82}
+.location-card h3{font-weight:normal;font-size:clamp(12px,3.5vw,17px);margin:5px 0}
+.location-card p{font-size:clamp(8px,2.3vw,11px);line-height:1.4;margin:3px 0}
+.location-card a{
+  display:inline-block;margin-top:5px;padding:5px 10px;border-radius:20px;
+  background:var(--darkpink);color:white;text-decoration:none;font-size:clamp(7px,2vw,10px)
+}
+
+/* RSVP DI DALAM VIDEO 7 */
+#rsvpOverlay{top:2.5%;transform:none;max-height:95%;}
+.slide7-panel{
+  width:100%;max-height:95svh;overflow:auto;padding:7px;
+  background:rgba(255,250,248,.94);border:1px solid #dfbdc9;border-radius:10px;
+  box-shadow:0 3px 12px #55333d20;text-align:left
+}
+.slide7-locations{text-align:center;margin-bottom:6px}
+.location-main-title{font-size:clamp(12px,3.5vw,17px);font-weight:normal;margin:0 0 5px;color:var(--brown)}
+.slide7-locations .location-card{padding:5px 7px;margin:4px auto;background:rgba(255,255,255,.78);box-shadow:none}
+.slide7-locations .location-card .small-title{font-size:clamp(7px,1.9vw,10px);letter-spacing:1px}
+.slide7-locations .location-name{font-size:clamp(8px,2.2vw,11px);line-height:1.25;margin:3px 0}
+.slide7-locations .location-card a{margin-top:2px;padding:4px 10px}
+.rsvp-panel{
+  width:100%;padding:5px 2px 2px;background:transparent;
+  border:0;border-radius:0;box-shadow:none;max-height:none;overflow:visible;text-align:left
+}
+.rsvp-heading{text-align:center;margin:0 0 5px}
+.rsvp-heading .small-title{font-size:clamp(7px,1.9vw,10px);letter-spacing:1.5px;color:#a46e82}
+.rsvp-heading h2{font-size:clamp(13px,3.8vw,19px);font-weight:normal;margin:3px 0 7px}
+.rsvp-panel label{display:block;font-size:clamp(8px,2.1vw,11px);margin:6px 0 3px}
+.rsvp-panel input,.rsvp-panel select,.rsvp-panel textarea{
+  display:block;width:100%;padding:7px;border:1px solid #e2cbd3;border-radius:5px;
+  background:#fffdfd;color:#76545e;font-size:clamp(9px,2.3vw,12px)
+}
+.rsvp-panel textarea{resize:vertical;min-height:42px}
+.submit-btn{
+  width:100%;border:0;border-radius:20px;padding:8px;margin-top:8px;
+  background:var(--darkpink);color:white;font-size:clamp(9px,2.3vw,12px)
+}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:7px 0}
+.stat-card{background:#fff;border-radius:5px;text-align:center;padding:5px 2px}
+.stat-card strong{display:block;color:#a46e82;font: bold clamp(12px,3vw,16px) Arial}
+.stat-card span{font:clamp(6px,1.5vw,8px) Arial}
+.guest-list{margin-top:7px;max-height:90px;overflow:auto}
+.guest-list h3{text-align:center;font-size:clamp(9px,2.4vw,12px);font-weight:normal;margin:5px}
+.guest-item{background:#fff;border-radius:5px;padding:6px;margin:4px 0;font-size:clamp(8px,2vw,10px);line-height:1.4}
+
+/* KONTEN GALERI DAN HADIAH */
+.content{
+  min-height:75vh;padding:55px 20px;background:linear-gradient(150deg,#fffaf8,#f8e6ec);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center
+}
+.subtitle{color:var(--darkpink);font-size:11px;letter-spacing:4px;margin-bottom:14px}
+.content h2{font-weight:normal;font-size:clamp(28px,7vw,42px);margin:0 0 15px}
+.content p{font-size:14px;line-height:1.8;max-width:550px}
+.gallery{width:min(100%,650px);display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
+.gallery img{width:100%;aspect-ratio:1/1.2;object-fit:cover;border-radius:9px;cursor:zoom-in}
+.gallery img:last-child:nth-child(odd){grid-column:span 2;width:70%;justify-self:center}
+#lightbox{display:none;position:fixed;inset:0;z-index:9999;background:#000e;align-items:center;justify-content:center;padding:18px}
+#lightbox img{max-width:100%;max-height:86vh;object-fit:contain}
+#lightbox .close{position:absolute;top:12px;right:22px;color:white;font:38px Arial;cursor:pointer}
+.bank-card{width:min(100%,400px);background:white;border-radius:14px;padding:24px;margin-top:18px;box-shadow:0 5px 20px #a36c7c18}
+.bank-card h3{color:#17549a;font-size:26px;margin:0 0 12px}
+.account-number{font-size:22px;letter-spacing:2px;margin:12px 0}
+.action-btn{border:0;border-radius:22px;background:var(--darkpink);color:white;padding:10px 18px}
+footer{background:#f0dce3;padding:48px 22px 75px;text-align:center;line-height:1.8}
+footer h2{font-size:32px;font-weight:normal;margin:10px 0}
+.music-btn{
+  display:none;position:fixed;right:13px;top:13px;z-index:1000;width:42px;height:42px;
+  border:0;border-radius:50%;background:#fff;color:var(--darkpink);font-size:20px;
+  box-shadow:0 2px 12px #0002
+}
+.nav-bottom{
+  display:none;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);
+  z-index:1000;gap:20px;padding:10px 18px;background:#fffffff0;border-radius:30px;
+  box-shadow:0 2px 14px #0002
+}
+.nav-bottom a{color:var(--brown);text-decoration:none;font-size:18px}
+@media(min-width:700px){
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .video-stage{width:min(100vw,56.25svh)}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. SAMPUL / AMPLOP -->
+<section id="opening" aria-label="Sampul undangan">
+  <div class="opening-stage">
+    <video autoplay muted loop playsinline preload="auto">
+      <source src="Assets/1.mp4" type="video/mp4">
+    </video>
+    <div id="guestName"></div>
+    <button id="envelopeClick" type="button" aria-label="Buka undangan" onclick="openInvitation()"></button>
+  </div>
+</section>
+
+<audio id="music" loop preload="auto">
+  <source src="Music/wedding.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()" aria-label="Musik">♪</button>
+
+<!-- 2 -->
+<section class="video-section" id="slide2"><div class="video-stage">
+  <video class="design-video" autoplay muted loop playsinline><source src="Assets/2.mp4" type="video/mp4"></video>
+</div></section>
+<!-- 3 -->
+<section class="video-section" id="slide3"><div class="video-stage">
+  <video class="design-video" autoplay muted loop playsinline><source src="Assets/3.mp4" type="video/mp4"></video>
+</div></section>
+<!-- 4 -->
+<section class="video-section" id="slide4"><div class="video-stage">
+  <video class="design-video" autoplay muted loop playsinline><source src="Assets/4.mp4" type="video/mp4"></video>
+</div></section>
+
+<!-- 5: VIDEO ASLI + AYAT/COUNTDOWN DI AREA KOSONG -->
+<section class="video-section" id="slide5"><div class="video-stage">
+  <video class="design-video" autoplay muted loop playsinline><source src="Assets/5.mp4" type="video/mp4"></video>
+  <div class="overlay" id="countdownOverlay">
+    <p class="invitation-line">Dengan penuh sukacita, kami mengundang Bapak/Ibu, Saudara/i untuk bergabung dan menjadi bagian dari kebahagiaan kami.</p>
+    <div class="countdown">
+      <div class="time-box"><strong id="days">00</strong><span>HARI</span></div>
+      <div class="time-box"><strong id="hours">00</strong><span>JAM</span></div>
+      <div class="time-box"><strong id="minutes">00</strong><span>MENIT</span></div>
+      <div class="time-box"><strong id="seconds">00</strong><span>DETIK</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 6: VIDEO ASLI TANPA OVERLAY -->
+<section class="video-section" id="slide6"><div class="video-stage">
+  <video class="design-video" autoplay muted loop playsinline><source src="Assets/6.mp4" type="video/mp4"></video>
+
+</div></section>
+
+<!-- 7: LOKASI DI BAGIAN ATAS, RSVP DI BAGIAN BAWAH -->
+<section class="video-section" id="slide7"><div class="video-stage">
+  <video class="design-video" autoplay muted loop playsinline><source src="Assets/7.mp4" type="video/mp4"></video>
+  <div class="overlay" id="rsvpOverlay">
+    <div class="slide7-panel">
+      <div class="slide7-locations">
+        <h2 class="location-main-title">Lokasi Acara</h2>
+        <div class="location-card">
+          <div class="small-title">ACARA PEMBERKATAN</div>
+          <p class="location-name">Gedung Gereja BNKP Bandung Barat</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Gedung+Gereja+BNKP+Bandung+Barat" target="_blank" rel="noopener">Lihat Maps</a>
+        </div>
+        <div class="location-card">
+          <div class="small-title">ACARA ADAT</div>
+          <p class="location-name">Gedung Serbaguna Desa Tanimulya</p>
+          <a href="https://share.google/tHwcYPfvFHvibUTsa" target="_blank" rel="noopener">Lihat Maps</a>
+        </div>
+      </div>
+      <div class="rsvp-panel">
+      <div class="rsvp-heading">
+        <div class="small-title">GUEST BOOK</div>
+        <h2>Konfirmasi Kehadiran</h2>
+      </div>
+      <form id="rsvpForm">
+        <label for="name">Nama Lengkap</label>
+        <input id="name" type="text" placeholder="Masukkan nama Anda" required>
+        <label for="attendance">Konfirmasi Kehadiran</label>
+        <select id="attendance" required>
+          <option value="">Pilih Kehadiran</option>
+          <option value="Hadir">Hadir</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+        </select>
+        <label for="message">Ucapan dan Doa</label>
+        <textarea id="message" placeholder="Tuliskan ucapan dan doa..."></textarea>
+        <button class="submit-btn" type="submit">Kirim Konfirmasi</button>
+      </form>
+      <div class="stats">
+        <div class="stat-card"><strong id="totalGuests">0</strong><span>Konfirmasi</span></div>
+        <div class="stat-card"><strong id="totalPresent">0</strong><span>Hadir</span></div>
+        <div class="stat-card"><strong id="totalAbsent">0</strong><span>Tidak hadir</span></div>
+        <div class="stat-card"><strong id="totalMessages">0</strong><span>Ucapan</span></div>
+      </div>
+      <div class="guest-list" id="guestList"><h3>Ucapan dan Doa</h3></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Video 8.mp4, 9.mp4, dan 10.mp4 tidak digunakan. -->
+
+<!-- GALERI FOTO -->
+<section class="content" id="gallery">
+  <div class="subtitle">OUR MEMORIES</div>
+  <h2>Galeri Foto</h2>
+  <p>Setiap momen memiliki cerita, setiap kenangan memiliki makna.</p>
+  <div class="gallery">
+    <img src="Assets/Gallery/Foto-1.jpg" alt="Foto 1" onclick="showImage(this.src)">
+    <img src="Assets/Gallery/Foto-2.jpg" alt="Foto 2" onclick="showImage(this.src)">
+    <img src="Assets/Gallery/Foto-3.jpg" alt="Foto 3" onclick="showImage(this.src)">
+    <img src="Assets/Gallery/Foto-4.jpg" alt="Foto 4" onclick="showImage(this.src)">
+    <img src="Assets/Gallery/Foto-5.jpg" alt="Foto 5" onclick="showImage(this.src)">
+  </div>
+</section>
+
+<div id="lightbox" onclick="closeImage()">
+  <span class="close">&times;</span><img id="lightboxImage" alt="Foto Galeri">
+</div>
+
+<!-- WEDDING GIFT -->
+<section class="content" id="gift">
+  <div class="subtitle">WEDDING GIFT</div>
+  <h2>Tanda Kasih</h2>
+  <p>Doa dan kehadiran Bapak/Ibu merupakan hadiah terindah bagi kami. Apabila ingin memberikan tanda kasih, dapat melalui rekening berikut.</p>
+  <div class="bank-card">
+    <h3>BCA</h3><p>Nomor Rekening</p>
+    <div class="account-number" id="account">0084126787</div>
+    <p>a.n. Oniwati Zebua</p>
+    <button class="action-btn" onclick="copyAccount()">Salin Nomor Rekening</button>
+  </div>
+</section>
+
+<footer>
+  <p>TERIMA KASIH</p>
+  <h2>Januari &amp; Oniwati</h2>
+  <p>Merupakan kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu, Saudara/i berkenan hadir dan memberikan doa restu.</p>
+  <p style="margin-top:20px">Tuhan Memberkati</p>
+</footer>
+
+<nav class="nav-bottom" id="navigation">
+  <a href="#slide5" aria-label="Countdown">♡</a>
+  <a href="#slide6" aria-label="Lokasi">⌖</a>
+  <a href="#gallery" aria-label="Galeri">▧</a>
+  <a href="#gift" aria-label="Hadiah">♧</a>
+  <a href="#slide7" aria-label="RSVP">✉</a>
+</nav>
+
+<script>
+/* NAMA TAMU OTOMATIS DARI LINK: ?to=Nama%20Tamu */
+const params = new URLSearchParams(location.search);
+const guest = params.get("to");
+document.getElementById("guestName").textContent = guest ? guest.replace(/\+/g," ").trim() : "";
+
+/* AMPLOP DIKLIK: PUTAR MUSIK DAN MASUK KE VIDEO 2 */
+let invitationOpened = false;
+function openInvitation(){
+  if(invitationOpened) return;
+  invitationOpened = true;
+  const music = document.getElementById("music");
+  music.play().catch(()=>{});
+  document.getElementById("musicBtn").style.display = "block";
+  document.getElementById("navigation").style.display = "flex";
+  document.getElementById("slide2").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function toggleMusic(){
+  const music = document.getElementById("music");
+  const button = document.getElementById("musicBtn");
+  if(music.paused){music.play().catch(()=>{});button.textContent="♪";}
+  else{music.pause();button.textContent="♫";}
+}
+
+/* COUNTDOWN: 6 DESEMBER 2026, PUKUL 13.00 WIB */
+const targetDate = new Date("2026-12-06T13:00:00+07:00").getTime();
+function updateCountdown(){
+  let distance = targetDate - Date.now();
+  const ids = ["days","hours","minutes","seconds"];
+  if(distance <= 0){ids.forEach(id=>document.getElementById(id).textContent="00");return;}
+  document.getElementById("days").textContent = Math.floor(distance/86400000);
+  document.getElementById("hours").textContent = Math.floor((distance%86400000)/3600000);
+  document.getElementById("minutes").textContent = Math.floor((distance%3600000)/60000);
+  document.getElementById("seconds").textContent = Math.floor((distance%60000)/1000);
+}
+updateCountdown();setInterval(updateCountdown,1000);
+
+/* GALERI: KLIK FOTO UNTUK MEMPERBESAR */
+function showImage(src){
+  document.getElementById("lightboxImage").src=src;
+  document.getElementById("lightbox").style.display="flex";
+}
+function closeImage(){document.getElementById("lightbox").style.display="none";}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeImage();});
+
+/* SALIN NOMOR REKENING */
+function copyAccount(){
+  const number=document.getElementById("account").textContent.trim();
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(number).then(()=>alert("Nomor rekening berhasil disalin."))
+    .catch(()=>alert("Nomor rekening: "+number));
+  }else{alert("Nomor rekening: "+number);}
+}
+
+/*
+  RSVP DEFAULT TERSIMPAN DI BROWSER PENGUNJUNG (LOCAL).
+  Agar data dan statistik terkumpul dari SEMUA pengunjung,
+  sambungkan Google Apps Script melalui URL_WEB_APP di bawah.
+  Jangan isi dengan URL yang belum dipublikasikan sebagai Web App.
+*/
+const URL_WEB_APP = ""; // Tempel URL Google Apps Script di antara tanda kutip.
+let guests=[];
+try{guests=JSON.parse(localStorage.getItem("weddingGuests")||"[]");if(!Array.isArray(guests))guests=[];}
+catch(e){guests=[];}
+
+function renderGuests(){
+  const list=document.getElementById("guestList");
+  document.getElementById("totalGuests").textContent=guests.length;
+  document.getElementById("totalPresent").textContent=guests.filter(g=>g.attendance==="Hadir").length;
+  document.getElementById("totalAbsent").textContent=guests.filter(g=>g.attendance==="Tidak Hadir").length;
+  document.getElementById("totalMessages").textContent=guests.filter(g=>(g.message||"").trim()).length;
+  list.innerHTML="<h3>Ucapan dan Doa</h3>";
+  if(!guests.length){list.innerHTML+="<p style='text-align:center'>Belum ada ucapan.</p>";return;}
+  guests.slice().reverse().forEach(g=>{
+    const item=document.createElement("div");item.className="guest-item";
+    const strong=document.createElement("strong");strong.textContent=g.name||"";
+    const status=document.createElement("div");status.textContent=g.attendance||"";
+    item.append(strong,status);
+    if((g.message||"").trim()){const msg=document.createElement("div");msg.textContent=g.message;item.append(msg);}
+    list.append(item);
+  });
+}
+
+document.getElementById("rsvpForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  const data={
+    name:document.getElementById("name").value.trim(),
+    attendance:document.getElementById("attendance").value,
+    message:document.getElementById("message").value.trim(),
+    timestamp:new Date().toISOString()
+  };
+  if(!data.name||!data.attendance)return;
+
+  if(URL_WEB_APP){
+    try{
+      await fetch(URL_WEB_APP,{method:"POST",mode:"no-cors",
+        headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+    }catch(error){
+      alert("Koneksi RSVP gagal. Periksa URL Google Apps Script.");
+      return;
+    }
+  }
+  guests.push(data);
+  try{localStorage.setItem("weddingGuests",JSON.stringify(guests));}catch(error){}
+  renderGuests();this.reset();
+  alert("Terima kasih atas konfirmasi dan doa Anda!");
+});
+renderGuests();
+</script>
+</body>
+</html>
