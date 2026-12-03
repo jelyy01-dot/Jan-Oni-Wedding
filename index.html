@@ -458,27 +458,52 @@ function copyAccount(){
   }
 }
 
-/* RSVP
-   Data masih tersimpan di browser masing-masing.
-   URL_WEB_APP dapat diisi setelah Google Apps Script
-   dipublikasikan untuk pengumpulan data online.
-*/
-const URL_WEB_APP = "";
+/* RSVP GOOGLE SHEETS */
+const URL_WEB_APP = "https://script.google.com/macros/s/AKfycbwbm6J3tmW0krrZ5xWZ2j1PAbZf8LUeQMQB5dwPVSiifu27Zp2ZK5JFdUkgK-IOUa291w/exec";
 
 let guests = [];
 
-try{
-  guests = JSON.parse(localStorage.getItem("weddingGuests") || "[]");
-  if(!Array.isArray(guests)) guests = [];
-}catch(e){
-  guests = [];
+/* AMBIL DATA RSVP DARI GOOGLE SHEETS */
+function loadGuests(){
+  return new Promise((resolve,reject)=>{
+
+    const callbackName = "rsvpCallback_" + Date.now();
+
+    const script = document.createElement("script");
+
+    window[callbackName] = function(data){
+      guests = Array.isArray(data) ? data : [];
+
+      renderGuests();
+
+      delete window[callbackName];
+      script.remove();
+
+      resolve(guests);
+    };
+
+    script.onerror = function(){
+      delete window[callbackName];
+      script.remove();
+
+      reject(new Error("Gagal mengambil data RSVP dari Google Sheets."));
+    };
+
+    script.src =
+      URL_WEB_APP +
+      "?callback=" + callbackName +
+      "&_=" + Date.now();
+
+    document.body.appendChild(script);
+  });
 }
 
 /* TAMPILKAN STATISTIK DAN UCAPAN */
 function renderGuests(){
   const list = document.getElementById("guestList");
 
-  document.getElementById("totalGuests").textContent = guests.length;
+  document.getElementById("totalGuests").textContent =
+    guests.length;
 
   document.getElementById("totalPresent").textContent =
     guests.filter(g=>g.attendance === "Hadir").length;
@@ -492,7 +517,8 @@ function renderGuests(){
   list.innerHTML = "<h3>Ucapan dan Doa</h3>";
 
   if(!guests.length){
-    list.innerHTML += "<p style='text-align:center'>Belum ada ucapan.</p>";
+    list.innerHTML +=
+      "<p style='text-align:center'>Belum ada ucapan.</p>";
     return;
   }
 
@@ -518,47 +544,71 @@ function renderGuests(){
   });
 }
 
-/* KIRIM KONFIRMASI RSVP */
+/* KIRIM KONFIRMASI RSVP KE GOOGLE SHEETS */
 document.getElementById("rsvpForm").addEventListener("submit",async function(e){
 
   e.preventDefault();
 
+  const button = this.querySelector(".submit-btn");
+
   const data = {
     name:document.getElementById("name").value.trim(),
     attendance:document.getElementById("attendance").value,
-    message:document.getElementById("message").value.trim(),
-    timestamp:new Date().toISOString()
+    message:document.getElementById("message").value.trim()
   };
 
   if(!data.name || !data.attendance) return;
 
-  if(URL_WEB_APP){
-    try{
-      await fetch(URL_WEB_APP,{
-        method:"POST",
-        mode:"no-cors",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify(data)
-      });
-    }catch(error){
-      alert("Koneksi RSVP gagal. Periksa URL Google Apps Script.");
-      return;
-    }
-  }
-
-  guests.push(data);
+  button.disabled = true;
+  button.textContent = "Mengirim...";
 
   try{
-    localStorage.setItem("weddingGuests",JSON.stringify(guests));
-  }catch(error){}
 
-  renderGuests();
-  this.reset();
+    const formData = new URLSearchParams();
 
-  alert("Terima kasih atas konfirmasi dan doa Anda!");
+    formData.append("name",data.name);
+    formData.append("attendance",data.attendance);
+    formData.append("message",data.message);
+
+    await fetch(URL_WEB_APP,{
+      method:"POST",
+      mode:"no-cors",
+      body:formData
+    });
+
+    this.reset();
+
+    alert("Konfirmasi telah dikirim. Daftar dan statistik akan diperbarui setelah data terbaca dari Google Sheets.");
+
+    try{
+      await loadGuests();
+    }catch(readError){
+      console.error(readError);
+      alert("Pengiriman sudah dilakukan. Namun data belum dapat dimuat kembali. Silakan muat ulang halaman beberapa saat lagi.");
+    }
+
+  }catch(error){
+
+    console.error(error);
+
+    alert("Koneksi RSVP gagal. Periksa koneksi internet dan URL Google Apps Script.");
+
+  }finally{
+
+    button.disabled = false;
+    button.textContent = "Kirim Konfirmasi";
+
+  }
+
 });
 
-renderGuests();
+/* MUAT DATA GOOGLE SHEETS SAAT HALAMAN DIBUKA */
+loadGuests().catch(error=>{
+  console.error(error);
+
+  document.getElementById("guestList").innerHTML =
+    "<h3>Ucapan dan Doa</h3><p style='text-align:center'>Data belum dapat dimuat. Silakan muat ulang halaman.</p>";
+});
 
 </script>
 </body>
